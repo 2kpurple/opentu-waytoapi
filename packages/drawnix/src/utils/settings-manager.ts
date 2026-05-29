@@ -75,6 +75,13 @@ export const TUZI_MIX_PROVIDER_NAME = 'gemini-mix 分组';
 export const TUZI_CODEX_PROVIDER_NAME = 'codex 分组';
 export const TUZI_BUSINESS_PROVIDER_NAME = 'Business';
 
+// WaytoAPI 供应商配置
+export const WAYTOAPI_PROVIDER_PROFILE_ID = 'waytoapi';
+export const WAYTOAPI_PROVIDER_ICON_URL = '/logo-waytoapi.png';
+export const WAYTOAPI_PROVIDER_DEFAULT_BASE_URL = 'https://api.3hei.com/v1';
+export const WAYTOAPI_PROVIDER_NAME = 'WaytoAPI';
+export const DEFAULT_PROVIDER_NAME = 'default 分组';
+
 const DEFAULT_PROVIDER_CAPABILITIES: ProviderCapabilities = {
   supportsModelsEndpoint: true,
   supportsText: true,
@@ -88,7 +95,7 @@ const DEFAULT_PROVIDER_CAPABILITIES: ProviderCapabilities = {
 const DEFAULT_SETTINGS: AppSettings = {
   gemini: {
     apiKey: '',
-    baseUrl: TUZI_PROVIDER_DEFAULT_BASE_URL,
+    baseUrl: WAYTOAPI_PROVIDER_DEFAULT_BASE_URL,
     chatModel: getDefaultTextModel(),
     audioModelName: 'suno_music',
     imageModelName: 'gpt-image-2-vip',
@@ -495,8 +502,8 @@ class SettingsManager {
     );
     return {
       id: LEGACY_DEFAULT_PROVIDER_PROFILE_ID,
-      name: TUZI_DEFAULT_PROVIDER_NAME,
-      iconUrl: TUZI_PROVIDER_ICON_URL,
+      name: DEFAULT_PROVIDER_NAME,
+      iconUrl: WAYTOAPI_PROVIDER_ICON_URL,
       homepageUrl: this.normalizeHomepageUrl(profile?.homepageUrl),
       providerType,
       baseUrl,
@@ -933,18 +940,6 @@ class SettingsManager {
     const existingLegacyProfile = settings.providerProfiles.find(
       (profile) => profile.id === LEGACY_DEFAULT_PROVIDER_PROFILE_ID
     );
-    const existingTuziOriginProfile = settings.providerProfiles.find(
-      (profile) => profile.id === TUZI_ORIGINAL_PROVIDER_PROFILE_ID
-    );
-    const existingTuziMixProfile = settings.providerProfiles.find(
-      (profile) => profile.id === TUZI_MIX_PROVIDER_PROFILE_ID
-    );
-    const existingTuziCodexProfile = settings.providerProfiles.find(
-      (profile) => profile.id === TUZI_CODEX_PROVIDER_PROFILE_ID
-    );
-    const existingTuziBusinessProfile = settings.providerProfiles.find(
-      (profile) => profile.id === TUZI_BUSINESS_PROVIDER_PROFILE_ID
-    );
     const migrations: SettingsMigrations = { ...settings.migrations };
     const shouldRunLegacyDefaultImageMigration =
       migrations.legacyDefaultImageApiCompatibilityV1 !== true;
@@ -977,27 +972,15 @@ class SettingsManager {
         existingLegacyProfile?.capabilities
       ),
     };
-    const tuziOriginProfile = this.buildTuziOriginalProfile(
-      existingTuziOriginProfile
-    );
-    const tuziMixProfile = this.buildTuziMixProfile(existingTuziMixProfile);
-    const tuziCodexProfile = this.buildTuziCodexProfile(
-      existingTuziCodexProfile
-    );
-    const tuziBusinessProfile = this.buildTuziBusinessProfile(
-      existingTuziBusinessProfile
-    );
+    // TUZI 和 WaytoAPI 供应商已移除，只保留默认
     const legacyPreset = this.buildLegacyDefaultPreset(settings.gemini);
 
     const providerProfiles = [
       legacyProfile,
-      tuziOriginProfile,
-      tuziMixProfile,
-      tuziCodexProfile,
-      tuziBusinessProfile,
       ...settings.providerProfiles.filter(
         (profile) =>
           profile.id !== LEGACY_DEFAULT_PROVIDER_PROFILE_ID &&
+          profile.id !== WAYTOAPI_PROVIDER_PROFILE_ID &&
           profile.id !== TUZI_ORIGINAL_PROVIDER_PROFILE_ID &&
           profile.id !== TUZI_MIX_PROVIDER_PROFILE_ID &&
           profile.id !== TUZI_CODEX_PROVIDER_PROFILE_ID &&
@@ -1029,66 +1012,6 @@ class SettingsManager {
         discoveredModels: [],
         selectedModelIds: [],
         sourceBaseUrl: legacyProfile.baseUrl,
-        error: null,
-      });
-    }
-
-    if (
-      !providerCatalogs.some(
-        (catalog) => catalog.profileId === TUZI_ORIGINAL_PROVIDER_PROFILE_ID
-      )
-    ) {
-      providerCatalogs.push({
-        profileId: TUZI_ORIGINAL_PROVIDER_PROFILE_ID,
-        discoveredAt: null,
-        discoveredModels: [],
-        selectedModelIds: [],
-        sourceBaseUrl: tuziOriginProfile.baseUrl,
-        error: null,
-      });
-    }
-
-    if (
-      !providerCatalogs.some(
-        (catalog) => catalog.profileId === TUZI_MIX_PROVIDER_PROFILE_ID
-      )
-    ) {
-      providerCatalogs.push({
-        profileId: TUZI_MIX_PROVIDER_PROFILE_ID,
-        discoveredAt: null,
-        discoveredModels: [],
-        selectedModelIds: [],
-        sourceBaseUrl: tuziMixProfile.baseUrl,
-        error: null,
-      });
-    }
-
-    if (
-      !providerCatalogs.some(
-        (catalog) => catalog.profileId === TUZI_CODEX_PROVIDER_PROFILE_ID
-      )
-    ) {
-      providerCatalogs.push({
-        profileId: TUZI_CODEX_PROVIDER_PROFILE_ID,
-        discoveredAt: null,
-        discoveredModels: [],
-        selectedModelIds: [],
-        sourceBaseUrl: tuziCodexProfile.baseUrl,
-        error: null,
-      });
-    }
-
-    if (
-      !providerCatalogs.some(
-        (catalog) => catalog.profileId === TUZI_BUSINESS_PROVIDER_PROFILE_ID
-      )
-    ) {
-      providerCatalogs.push({
-        profileId: TUZI_BUSINESS_PROVIDER_PROFILE_ID,
-        discoveredAt: null,
-        discoveredModels: [],
-        selectedModelIds: [],
-        sourceBaseUrl: tuziBusinessProfile.baseUrl,
         error: null,
       });
     }

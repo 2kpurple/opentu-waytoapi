@@ -63,12 +63,8 @@ import {
   invocationPresetsSettings,
   LEGACY_DEFAULT_PROVIDER_PROFILE_ID,
   providerProfilesSettings,
-  TUZI_BUSINESS_PROVIDER_PROFILE_ID,
   settingsManager,
-  TUZI_MIX_PROVIDER_PROFILE_ID,
-  TUZI_CODEX_PROVIDER_PROFILE_ID,
-  TUZI_ORIGINAL_PROVIDER_PROFILE_ID,
-  TUZI_PROVIDER_DEFAULT_BASE_URL,
+  WAYTOAPI_PROVIDER_DEFAULT_BASE_URL,
   type ImageApiCompatibility,
   type InvocationPreset,
   type ModelRef,
@@ -520,13 +516,7 @@ function inferAuthTypeForProviderType(
 }
 
 function isManagedProviderProfile(profileId: string): boolean {
-  return (
-    profileId === LEGACY_DEFAULT_PROVIDER_PROFILE_ID ||
-    profileId === TUZI_ORIGINAL_PROVIDER_PROFILE_ID ||
-    profileId === TUZI_MIX_PROVIDER_PROFILE_ID ||
-    profileId === TUZI_CODEX_PROVIDER_PROFILE_ID ||
-    profileId === TUZI_BUSINESS_PROVIDER_PROFILE_ID
-  );
+  return profileId === LEGACY_DEFAULT_PROVIDER_PROFILE_ID;
 }
 
 const ProviderAvatar = ({
@@ -1440,7 +1430,7 @@ export const SettingsDialog = ({
 
     const trimmedApiKey = selectedProfile.apiKey.trim();
     const normalizedBaseUrl = normalizeModelApiBaseUrl(
-      selectedProfile.baseUrl.trim() || TUZI_PROVIDER_DEFAULT_BASE_URL
+      selectedProfile.baseUrl.trim() || WAYTOAPI_PROVIDER_DEFAULT_BASE_URL
     );
 
     if (!trimmedApiKey) {
@@ -1662,7 +1652,7 @@ export const SettingsDialog = ({
         ) || normalizedProfiles[0];
 
       const normalizedLegacyBaseUrl = normalizeModelApiBaseUrl(
-        legacyProfile?.baseUrl || TUZI_PROVIDER_DEFAULT_BASE_URL
+        legacyProfile?.baseUrl || WAYTOAPI_PROVIDER_DEFAULT_BASE_URL
       );
       const normalizedAudioModel =
         audioModelName.trim() ||
@@ -1692,7 +1682,7 @@ export const SettingsDialog = ({
       normalizedProfiles.forEach((profile) => {
         runtimeModelDiscovery.invalidateIfConfigChanged(
           profile.id,
-          profile.baseUrl || TUZI_PROVIDER_DEFAULT_BASE_URL,
+          profile.baseUrl || WAYTOAPI_PROVIDER_DEFAULT_BASE_URL,
           profile.apiKey || ''
         );
       });
@@ -2249,7 +2239,7 @@ export const SettingsDialog = ({
                     baseUrl: event.target.value,
                   }))
                 }
-                placeholder={TUZI_PROVIDER_DEFAULT_BASE_URL}
+                placeholder={WAYTOAPI_PROVIDER_DEFAULT_BASE_URL}
               />
             </div>
 
